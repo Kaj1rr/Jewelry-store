@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h2>{{ page_title }}</h2>
+
+<div class="products">
+    {% for product in products %}
+    <div class="product">
+        <h4>{{ product.name }}</h4>
+        <p>{{ product.material.name }} {{ product.material.fineness }}</p>
+        {% if product.size %}<p>Размер: {{ product.size }}</p>{% endif %}
+        <p class="price">{{ product.final_price|floatformat:0 }} ₽</p>
+        <a href="/product/{{ product.id }}/">Подробнее</a>
+    </div>
+    {% empty %}
+    <p>Товаров не найдено</p>
+    {% endfor %}
+</div>
+{% endblock %}

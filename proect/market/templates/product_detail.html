@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<a href="/products/">← Назад</a>
+
+<h1>{{ product.name }}</h1>
+
+<div style="background: #f9f9f9; padding: 15px; margin: 20px 0;">
+    <p style="color: #D4AF37; font-size: 24px; font-weight: bold;">
+        {{ product.final_price|floatformat:0 }} ₽
+    </p>
+    {% if product.discount > 0 %}
+    <p style="color: red;">Скидка {{ product.discount }}%</p>
+    {% endif %}
+</div>
+
+<p><strong>Категория:</strong> {{ product.category.name }}</p>
+<p><strong>Материал:</strong> {{ product.material.name }} {{ product.material.fineness }}</p>
+<p><strong>Вес:</strong> {{ product.weight }} г</p>
+{% if product.size %}<p><strong>Размер:</strong> {{ product.size }}</p>{% endif %}
+
+<h3>Камни:</h3>
+<p>{{ product.get_stones }}</p>
+
+{% if user.is_authenticated %}
+    <a href="/add/{{ product.id }}/" class="btn" style="background: green; color: white; padding: 10px 20px; display: inline-block;">
+        Добавить в корзину
+    </a>
+{% else %}
+    <a href="/accounts/login/" class="btn" style="background: gold; color: black; padding: 10px 20px; display: inline-block;">
+        Войти для покупки
+    </a>
+{% endif %}
+{% endblock %}

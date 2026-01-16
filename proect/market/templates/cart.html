@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Корзина</h2>
+
+{% if items %}
+{% for item in items %}
+<div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+    <h4>{{ item.product.name }}</h4>
+    <p>Цена за штуку: {{ item.product.final_price|floatformat:0 }} ₽</p>
+    
+    <div style="display: flex; align-items: center; gap: 10px; margin: 10px 0;">
+        <a href="/decrease/{{ item.id }}/" style="background:#ddd; padding:5px 10px; text-decoration:none;">-</a>
+        <span style="font-weight:bold;">{{ item.quantity }} шт.</span>
+        <a href="/increase/{{ item.id }}/" style="background:#ddd; padding:5px 10px; text-decoration:none;">+</a>
+    </div>
+    
+    <p><strong>Сумма: {{ item.total_price|floatformat:0 }} ₽</strong></p>
+    <a href="/remove/{{ item.id }}/" style="color:red;">Удалить товар</a>
+</div>
+{% endfor %}
+
+<p style="font-size: 20px; margin-top: 20px;">
+    <strong>Итого: {{ total|floatformat:0 }} ₽</strong>
+</p>
+<button style="background:green; color:white; padding:10px 20px; border:none; cursor:pointer;">
+    Оформить заказ
+</button>
+
+{% else %}
+<p>Корзина пуста</p>
+<a href="/products/">Выбрать товары</a>
+{% endif %}
+{% endblock %}
